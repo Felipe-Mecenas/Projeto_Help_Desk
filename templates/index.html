@@ -23,6 +23,7 @@
         html, body {
             height: 100%;
             font-family: 'Inter', sans-serif;
+            overflow: hidden;
         }
         .app-container {
             height: 100vh;
@@ -78,7 +79,7 @@
             display: flex;
             gap: 1.5rem;
             padding: 1.5rem;
-            overflow: hidden;
+            min-height: 0;
         }
         .form-card, .table-card {
             flex: 1;
@@ -102,56 +103,45 @@
             padding: 0;
             display: flex;
             flex-direction: column;
+            min-height: 0;
         }
         .form-container {
             flex: 1;
             padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
+            overflow-y: auto;
         }
         .table-container {
             flex: 1;
             display: flex;
             flex-direction: column;
+            min-height: 0;
         }
         
-        /* REMOVER BARRAS DE ROLAGEM VISÍVEIS */
-        .form-container,
+        .form-container::-webkit-scrollbar,
+        .table-responsive::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .form-container::-webkit-scrollbar-track,
+        .table-responsive::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        .form-container::-webkit-scrollbar-thumb,
+        .table-responsive::-webkit-scrollbar-thumb {
+            background: rgba(0, 74, 153, 0.3);
+            border-radius: 3px;
+        }
+        
+        .form-container::-webkit-scrollbar-thumb:hover,
+        .table-responsive::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 74, 153, 0.5);
+        }
+        
         .table-responsive {
-            overflow: hidden !important;
-        }
-        
-        /* Estilo para quando há conteúdo demais (scroll invisível) */
-        .form-container-inner {
             flex: 1;
             overflow-y: auto;
-            padding-right: 0.5rem;
-        }
-        
-        /* Esconder scrollbars mas manter funcionalidade */
-        .form-container-inner::-webkit-scrollbar,
-        .table-responsive::-webkit-scrollbar {
-            width: 4px;
-        }
-        
-        .form-container-inner::-webkit-scrollbar-track,
-        .table-responsive::-webkit-scrollbar-track {
-            background: transparent;
-        }
-        
-        .form-container-inner::-webkit-scrollbar-thumb,
-        .table-responsive::-webkit-scrollbar-thumb {
-            background: rgba(0, 74, 153, 0.2);
-            border-radius: 2px;
-        }
-        
-        .form-container-inner::-webkit-scrollbar-thumb:hover,
-        .table-responsive::-webkit-scrollbar-thumb:hover {
-            background: rgba(0, 74, 153, 0.3);
-        }
-        
-        .table-responsive {
-            flex: 1;
+            overflow-x: auto;
         }
         .table {
             margin: 0;
@@ -170,19 +160,15 @@
             white-space: nowrap;
             border: none;
             font-size: 0.85rem;
-            height: 50px;
         }
         .table td {
             padding: 0.5rem;
             vertical-align: middle;
             border-bottom: 1px solid rgba(0,0,0,0.05);
             font-size: 0.85rem;
-            max-height: 60px;
-            overflow: hidden;
         }
         .table tbody tr {
             transition: all 0.2s;
-            max-height: 60px;
         }
         .table tbody tr:hover {
             background-color: rgba(0, 74, 153, 0.05);
@@ -204,269 +190,196 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 16px rgba(0,74,153,0.3);
         }
-        .form-control, .form-select {
+        
+        .badge-prioridade {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.5rem;
+            font-weight: 600;
+            border-radius: 6px;
+        }
+        .badge-status {
+            font-size: 0.7rem;
+            padding: 0.3rem 0.6rem;
+            font-weight: 600;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+        .badge-tecnico {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            background: linear-gradient(135deg, var(--q-blue), #0066cc);
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .badge-tecnico-id {
+            background: rgba(255,255,255,0.2);
+            padding: 0.1rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.7rem;
+        }
+        
+        .btn-action {
+            font-size: 0.75rem;
+            padding: 0.35rem 0.6rem;
+            border-radius: 6px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+            white-space: nowrap;
+        }
+        .btn-registrar {
+            background: var(--q-yellow);
+            color: #333;
+        }
+        .btn-registrar:hover {
+            background: #e6b800;
+            transform: translateY(-1px);
+        }
+        .btn-em-andamento {
+            background: var(--q-orange);
+            color: white;
+        }
+        .btn-em-andamento:hover {
+            background: #e56b0f;
+            transform: translateY(-1px);
+        }
+        .btn-finalizar {
+            background: var(--q-green);
+            color: white;
+        }
+        .btn-finalizar:hover {
+            background: #218838;
+            transform: translateY(-1px);
+        }
+        .btn-deletar {
+            background: var(--q-red);
+            color: white;
+        }
+        .btn-deletar:hover {
+            background: #c82333;
+            transform: translateY(-1px);
+        }
+        
+        .acoes-container {
+            display: flex;
+            gap: 0.25rem;
+            flex-wrap: nowrap;
+        }
+        
+        .filtro-container {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .btn-filtro {
+            font-size: 0.75rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 8px;
+            border: 2px solid transparent;
+            transition: all 0.2s;
+            background: #e9ecef;
+            color: #495057;
+            font-weight: 600;
+        }
+        .btn-filtro:hover {
+            background: #dee2e6;
+            transform: translateY(-1px);
+        }
+        .btn-filtro.active {
+            background: var(--q-blue);
+            color: white;
+            border-color: var(--q-blue);
+        }
+        
+        .contadores {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding: 1rem;
+            background: linear-gradient(135deg, rgba(0,74,153,0.03) 0%, transparent 100%);
             border-radius: 10px;
-            border: 2px solid #e9ecef;
-            padding: 0.75rem;
-            transition: all 0.3s;
+            margin-bottom: 1rem;
+        }
+        .contador-item {
+            flex: 1;
+            min-width: 100px;
+            text-align: center;
+            padding: 0.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .contador-numero {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--q-blue);
+        }
+        .contador-label {
+            font-size: 0.75rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .form-label {
+            font-weight: 600;
+            color: var(--q-blue);
+            margin-bottom: 0.5rem;
             font-size: 0.9rem;
-            background: #fff;
+        }
+        .form-control, .form-select {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 0.6rem;
+            transition: all 0.2s;
+            font-size: 0.9rem;
         }
         .form-control:focus, .form-select:focus {
             border-color: var(--q-blue);
-            box-shadow: 0 0 0 0.2rem rgba(0,74,153,0.1);
+            box-shadow: 0 0 0 0.2rem rgba(0, 74, 153, 0.1);
         }
         
-        /* Descrição na tabela */
-        .descricao-cell {
-            max-width: 220px;
+        .titulo-cell, .descricao-cell {
+            cursor: pointer;
             overflow: hidden;
             text-overflow: ellipsis;
             white-space: nowrap;
-            cursor: pointer;
-            transition: all 0.2s;
-            font-size: 0.85rem;
-            line-height: 1.3;
         }
         .descricao-cell:hover {
             color: var(--q-blue);
             text-decoration: underline;
         }
         
-        /* Título na tabela */
-        .titulo-cell {
-            max-width: 150px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-            font-weight: 500;
-            line-height: 1.3;
-        }
-        
-        /* Botões de ação - FUNCIONAIS */
-        .btn-action {
-            padding: 0.25rem 0.5rem !important;
-            font-size: 0.75rem !important;
-            border-radius: 6px;
-            margin: 0 2px;
-            min-width: 70px;
-            height: 28px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            cursor: pointer;
-            border: 1px solid transparent;
-            transition: all 0.2s;
-        }
-        .btn-action:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-        }
-        .btn-registrar {
-            background-color: var(--q-yellow) !important;
-            border-color: var(--q-yellow) !important;
-            color: #000 !important;
-        }
-        .btn-registrar:hover:not(:disabled) {
-            background-color: #e6b800 !important;
-            border-color: #e6b800 !important;
-            transform: scale(1.05);
-        }
-        .btn-em-andamento {
-            background-color: var(--q-orange) !important;
-            border-color: var(--q-orange) !important;
-            color: white !important;
-        }
-        .btn-em-andamento:hover:not(:disabled) {
-            background-color: #e96c0a !important;
-            border-color: #e96c0a !important;
-            transform: scale(1.05);
-        }
-        .btn-finalizar {
-            background-color: var(--q-green) !important;
-            border-color: var(--q-green) !important;
-            color: white !important;
-        }
-        .btn-finalizar:hover:not(:disabled) {
-            background-color: #218838 !important;
-            border-color: #218838 !important;
-            transform: scale(1.05);
-        }
-        .btn-deletar {
-            background-color: var(--q-red) !important;
-            border-color: var(--q-red) !important;
-            color: white !important;
-        }
-        .btn-deletar:hover:not(:disabled) {
-            background-color: #c82333 !important;
-            border-color: #c82333 !important;
-            transform: scale(1.05);
-        }
-        
-        /* Badges */
-        .badge-prioridade {
-            padding: 0.2rem 0.4rem;
-            font-weight: 600;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            min-width: 50px;
-            text-align: center;
-            display: inline-block;
-        }
-        .badge-status {
-            padding: 0.2rem 0.5rem;
-            font-weight: 600;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            min-width: 90px;
-            text-align: center;
-            display: inline-block;
-        }
-        .badge-tecnico {
-            padding: 0.2rem 0.4rem;
-            font-weight: 500;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            background-color: #6c757d !important;
-            color: white !important;
-            display: inline-block;
-            max-width: 100px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-        .badge-tecnico-id {
-            font-size: 0.6rem;
-            opacity: 0.8;
-            margin-left: 2px;
-        }
-        .status-aberto {
-            background-color: #0d6efd !important;
-            color: white !important;
-        }
-        .status-andamento {
-            background-color: #fd7e14 !important;
-            color: white !important;
-        }
-        .status-fechado {
-            background-color: #198754 !important;
-            color: white !important;
-        }
-        .status-registrado {
-            background-color: #6f42c1 !important;
-            color: white !important;
-        }
-        
-        /* Filtros */
-        .btn-filter {
-            border-radius: 20px;
-            padding: 0.2rem 0.6rem;
-            font-size: 0.8rem;
-            margin: 0 2px;
-        }
-        .btn-filter.active {
-            background-color: var(--q-blue);
-            color: white;
-            border-color: var(--q-blue);
-        }
-        
-        /* Contadores */
-        .contadores {
-            font-size: 0.85rem;
-            color: #6c757d;
-        }
-        .contadores span {
-            font-weight: 600;
-            color: var(--q-blue);
-        }
-        
-        /* Ações container */
-        .acoes-container {
-            display: flex;
-            gap: 4px;
-            flex-wrap: nowrap;
-        }
-        
-        /* Responsividade */
-        @media (max-width: 1400px) {
-            .descricao-cell {
-                max-width: 180px;
-            }
-            .titulo-cell {
-                max-width: 120px;
-            }
-        }
-        @media (max-width: 1200px) {
-            .descricao-cell {
-                max-width: 150px;
-            }
-            .titulo-cell {
-                max-width: 100px;
-            }
-            .table th, .table td {
-                padding: 0.4rem 0.3rem;
-            }
-        }
         @media (max-width: 992px) {
             .main-content {
                 flex-direction: column;
-                padding: 1rem;
-                gap: 1rem;
             }
-            .form-card, .table-card {
-                height: auto;
-                min-height: 400px;
-            }
-            .descricao-cell {
-                max-width: 200px;
-            }
-            .titulo-cell {
-                max-width: 150px;
-            }
-        }
-        @media (max-width: 768px) {
             .logo-text {
                 font-size: 1.4rem;
-            }
-            .descricao-cell {
-                max-width: 120px;
-            }
-            .titulo-cell {
-                max-width: 80px;
-            }
-            .navbar-brand-container {
-                flex-direction: column;
-                gap: 0.5rem;
-                align-items: flex-start;
-            }
-            .table th, .table td {
-                font-size: 0.8rem;
-                padding: 0.3rem;
-            }
-            .btn-action {
-                min-width: 60px;
-                font-size: 0.7rem !important;
-                padding: 0.2rem 0.3rem !important;
             }
         }
     </style>
 </head>
 <body>
     <div class="app-container">
-        <!-- NAVBAR COM LOGOS SEPARADOS -->
-        <nav class="navbar navbar-expand">
-            <div class="container-fluid px-4">
+        <!-- NAVBAR -->
+        <nav class="navbar">
+            <div class="container-fluid">
                 <div class="navbar-brand-container">
                     <div class="logo-left">
-                        <div class="logo-text logo-qualifica">
-                            <span>QUALIFICA</span><span class="logo-df">DF</span>
-                        </div>
+                        <span class="logo-text logo-qualifica">
+                            Qualifica<span class="logo-df">DF</span>
+                        </span>
                     </div>
                     <div class="logo-right">
-                        <div class="logo-text logo-helpdesk">
-                            HELP DESK
-                        </div>
+                        <span class="logo-text logo-helpdesk">
+                            <i class="bi bi-headset me-2"></i>HelpDesk
+                        </span>
                     </div>
                 </div>
             </div>
@@ -477,36 +390,43 @@
             <!-- FORMULÁRIO -->
             <div class="form-card">
                 <div class="card-header">
-                    <h4 class="fw-bold mb-2"><i class="bi bi-plus-circle me-3 text-primary"></i>Novo Chamado</h4>
-                    <small class="text-muted">Preencha os campos para abrir um novo chamado</small>
+                    <h5 class="mb-0">
+                        <i class="bi bi-plus-circle-fill me-2" style="color: var(--q-blue);"></i>
+                        Novo Chamado
+                    </h5>
                 </div>
                 <div class="card-body">
                     <div class="form-container">
-                        <div class="form-container-inner">
-                            <form id="form-chamado" class="row g-3">
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold" style="font-size: 0.9rem;">Título *</label>
-                                    <input type="text" id="titulo" class="form-control" placeholder="Ex: Impressora não funciona" required style="font-size: 0.9rem;">
-                                </div>
-                                <div class="col-md-6">
-                                    <label class="form-label fw-semibold" style="font-size: 0.9rem;">Prioridade</label>
-                                    <select id="prioridade" class="form-select" style="font-size: 0.9rem;">
-                                        <option value="Baixa">Baixa</option>
-                                        <option value="Média" selected>Média</option>
-                                        <option value="Alta">Alta</option>
-                                    </select>
-                                </div>
-                                <div class="col-12">
-                                    <label class="form-label fw-semibold" style="font-size: 0.9rem;">Descrição Detalhada *</label>
-                                    <textarea id="descricao" class="form-control" rows="4" placeholder="Descreva detalhadamente o problema..." required style="font-size: 0.9rem;"></textarea>
-                                </div>
-                                <div class="col-12 mt-auto pt-3">
-                                    <button type="submit" class="btn btn-primary w-100">
-                                        <i class="bi bi-send-check me-2"></i>ABRIR CHAMADO
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                        <form id="form-chamado">
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-card-heading me-1"></i>Título
+                                </label>
+                                <input type="text" class="form-control" id="titulo" 
+                                       placeholder="Ex: Impressora não funciona" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-card-text me-1"></i>Descrição
+                                </label>
+                                <textarea class="form-control" id="descricao" rows="4" 
+                                          placeholder="Descreva o problema detalhadamente..." required></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">
+                                    <i class="bi bi-exclamation-triangle me-1"></i>Prioridade
+                                </label>
+                                <select class="form-select" id="prioridade">
+                                    <option value="Baixa">Baixa</option>
+                                    <option value="Média" selected>Média</option>
+                                    <option value="Alta">Alta</option>
+                                    <option value="Crítica">Crítica</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                <i class="bi bi-plus-lg me-2"></i>Criar Chamado
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -514,41 +434,77 @@
             <!-- TABELA DE CHAMADOS -->
             <div class="table-card">
                 <div class="card-header">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h4 class="fw-bold mb-2" style="font-size: 1.1rem;"><i class="bi bi-list-ul me-3 text-primary"></i>Chamados</h4>
-                            <div class="contadores">
-                                Total: <span id="total-chamados">0</span> | 
-                                Abertos: <span id="abertos-chamados">0</span> | 
-                                Em Andamento: <span id="andamento-chamados">0</span> |
-                                Registrados: <span id="registrados-chamados">0</span>
-                            </div>
+                    <h5 class="mb-3">
+                        <i class="bi bi-list-task me-2" style="color: var(--q-blue);"></i>
+                        Chamados
+                    </h5>
+                    
+                    <!-- CONTADORES -->
+                    <div class="contadores">
+                        <div class="contador-item">
+                            <div class="contador-numero" id="cont-total">0</div>
+                            <div class="contador-label">Total</div>
                         </div>
-                        <div class="btn-group">
-                            <button class="btn btn-filter btn-outline-primary" onclick="filtrarStatus('todos')" id="filter-todos">Todos</button>
-                            <button class="btn btn-filter btn-outline-primary" onclick="filtrarStatus('Aberto')" id="filter-abertos">Abertos</button>
-                            <button class="btn btn-filter btn-outline-primary" onclick="filtrarStatus('Registrado')" id="filter-registrados">Registrados</button>
-                            <button class="btn btn-filter btn-outline-primary" onclick="filtrarStatus('Em Andamento')" id="filter-andamento">Andamento</button>
-                            <button class="btn btn-filter btn-outline-primary" onclick="filtrarStatus('Fechado')" id="filter-fechados">Fechados</button>
+                        <div class="contador-item">
+                            <div class="contador-numero" id="cont-abertos">0</div>
+                            <div class="contador-label">Abertos</div>
+                        </div>
+                        <div class="contador-item">
+                            <div class="contador-numero" id="cont-registrados">0</div>
+                            <div class="contador-label">Registrados</div>
+                        </div>
+                        <div class="contador-item">
+                            <div class="contador-numero" id="cont-andamento">0</div>
+                            <div class="contador-label">Em Andamento</div>
+                        </div>
+                        <div class="contador-item">
+                            <div class="contador-numero" id="cont-fechados">0</div>
+                            <div class="contador-label">Fechados</div>
                         </div>
                     </div>
+                    
+                    <!-- FILTROS -->
+                    <div class="filtro-container">
+                        <button class="btn btn-filtro active" onclick="filtrar('todos')">
+                            <i class="bi bi-grid-3x3-gap me-1"></i>Todos
+                        </button>
+                        <button class="btn btn-filtro" onclick="filtrar('Aberto')">
+                            <i class="bi bi-circle me-1"></i>Abertos
+                        </button>
+                        <button class="btn btn-filtro" onclick="filtrar('Registrado')">
+                            <i class="bi bi-clipboard-check me-1"></i>Registrados
+                        </button>
+                        <button class="btn btn-filtro" onclick="filtrar('Em Andamento')">
+                            <i class="bi bi-tools me-1"></i>Em Andamento
+                        </button>
+                        <button class="btn btn-filtro" onclick="filtrar('Fechado')">
+                            <i class="bi bi-check-circle me-1"></i>Fechados
+                        </button>
+                    </div>
                 </div>
-                <div class="card-body p-0">
+                <div class="card-body">
                     <div class="table-container">
                         <div class="table-responsive">
-                            <table class="table table-hover mb-0">
+                            <table class="table table-hover">
                                 <thead>
                                     <tr>
-                                        <th width="130">Título</th>
-                                        <th width="80">Prioridade</th>
-                                        <th width="100">Status</th>
-                                        <th width="200">Descrição</th>
-                                        <th width="110">Técnico</th>
-                                        <th width="180">Ações</th>
+                                        <th>Título</th>
+                                        <th>Prior.</th>
+                                        <th>Status</th>
+                                        <th>Descrição</th>
+                                        <th>Técnico</th>
+                                        <th>Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody id="lista-chamados">
-                                    <!-- Carregados dinamicamente -->
+                                    <tr>
+                                        <td colspan="6" class="text-center py-4">
+                                            <div class="text-muted">
+                                                <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                                                Nenhum chamado cadastrado
+                                            </div>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -558,130 +514,152 @@
         </div>
     </div>
 
-    <!-- Modal para ver descrição completa -->
-    <div class="modal fade" id="modalDescricao" tabindex="-1">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" style="font-size: 1rem;">Detalhes do Chamado</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">ID:</strong> <span id="modalId" style="font-size: 0.9rem; font-family: monospace;"></span>
-                    </div>
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">Título:</strong> <span id="modalTitulo" style="font-size: 0.9rem;"></span>
-                    </div>
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">Prioridade:</strong> <span id="modalPrioridade" style="font-size: 0.9rem;"></span>
-                    </div>
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">Técnico:</strong> <span id="modalTecnico" style="font-size: 0.9rem;"></span>
-                    </div>
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">ID Técnico:</strong> <span id="modalTecnicoId" style="font-size: 0.9rem; font-family: monospace;"></span>
-                    </div>
-                    <div class="mb-2">
-                        <strong style="font-size: 0.9rem;">Status:</strong> <span id="modalStatus" style="font-size: 0.9rem;"></span>
-                    </div>
-                    <div>
-                        <strong style="font-size: 0.9rem;">Descrição:</strong>
-                        <p id="descricaoCompleta" class="mt-2 p-3 bg-light rounded" style="font-size: 0.9rem; line-height: 1.5;"></p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        // Lista de técnicos com IDs (conforme imagem)
+        // DADOS
+        let chamados = [];
+        let contadorId = 0;
+        let filtroAtual = 'todos';
+        let indiceRodizio = 0;
+        
         const tecnicos = [
             { id: 1, nome: 'Welida Costa' },
             { id: 2, nome: 'Victor Henrique' },
-            { id: 3, nome: 'Felipe Monteiro' },
-            { id: 4, nome: 'Vinicius Baltazar' }
+            { id: 3, nome: 'Vinicius Baltazar' },
+            { id: 4, nome: 'Felipe Monteiro' }
         ];
         
-        let ultimoTecnicoIndex = -1;
-        let filtroAtual = 'todos';
-        
-        // Função para pegar próximo técnico no rodízio com ID
-        function getProximoTecnico() {
-            ultimoTecnicoIndex = (ultimoTecnicoIndex + 1) % tecnicos.length;
-            return tecnicos[ultimoTecnicoIndex];
-        }
-        
-        // ARMAZENAMENTO LOCAL
-        let chamados = JSON.parse(localStorage.getItem('chamados')) || [];
-        let contadorId = chamados.length > 0 ? Math.max(...chamados.map(c => c.id)) : 0;
-        
+        // FUNÇÕES DE PERSISTÊNCIA
         function salvarChamados() {
-            localStorage.setItem('chamados', JSON.stringify(chamados));
-            atualizarContadores();
+            try {
+                localStorage.setItem('chamados_helpdesk', JSON.stringify(chamados));
+                localStorage.setItem('contador_id', contadorId.toString());
+                localStorage.setItem('indice_rodizio', indiceRodizio.toString());
+                console.log('Chamados salvos com sucesso!', chamados);
+            } catch (e) {
+                console.error('Erro ao salvar chamados:', e);
+                alert('Erro ao salvar dados. Verifique o armazenamento do navegador.');
+            }
         }
         
+        function carregarChamados() {
+            try {
+                const dados = localStorage.getItem('chamados_helpdesk');
+                const id = localStorage.getItem('contador_id');
+                const rodizio = localStorage.getItem('indice_rodizio');
+                
+                if (dados) {
+                    chamados = JSON.parse(dados);
+                    console.log('Chamados carregados:', chamados);
+                }
+                if (id) {
+                    contadorId = parseInt(id);
+                }
+                if (rodizio) {
+                    indiceRodizio = parseInt(rodizio);
+                }
+            } catch (e) {
+                console.error('Erro ao carregar chamados:', e);
+                chamados = [];
+                contadorId = 0;
+                indiceRodizio = 0;
+            }
+        }
+        
+        // RODÍZIO DE TÉCNICOS
+        function getProximoTecnico() {
+            const tecnico = tecnicos[indiceRodizio];
+            indiceRodizio = (indiceRodizio + 1) % tecnicos.length;
+            salvarChamados();
+            return tecnico;
+        }
+        
+        // FILTROS
+        function filtrar(status) {
+            filtroAtual = status;
+            
+            // Atualiza botões ativos
+            document.querySelectorAll('.btn-filtro').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            renderizar();
+        }
+        
+        // CONTADORES
         function atualizarContadores() {
             const total = chamados.length;
             const abertos = chamados.filter(c => c.status === 'Aberto').length;
-            const andamento = chamados.filter(c => c.status === 'Em Andamento').length;
             const registrados = chamados.filter(c => c.status === 'Registrado').length;
+            const andamento = chamados.filter(c => c.status === 'Em Andamento').length;
+            const fechados = chamados.filter(c => c.status === 'Fechado').length;
             
-            document.getElementById('total-chamados').textContent = total;
-            document.getElementById('abertos-chamados').textContent = abertos;
-            document.getElementById('andamento-chamados').textContent = andamento;
-            document.getElementById('registrados-chamados').textContent = registrados;
-            
-            // Atualiza botões de filtro ativo
-            document.querySelectorAll('.btn-filter').forEach(btn => {
-                btn.classList.remove('active');
-            });
-            const filterId = filtroAtual === 'todos' ? 'todos' : 
-                           filtroAtual === 'Em Andamento' ? 'andamento' : 
-                           filtroAtual === 'Registrado' ? 'registrados' :
-                           filtroAtual.toLowerCase();
-            document.getElementById(`filter-${filterId}`)?.classList.add('active');
+            document.getElementById('cont-total').textContent = total;
+            document.getElementById('cont-abertos').textContent = abertos;
+            document.getElementById('cont-registrados').textContent = registrados;
+            document.getElementById('cont-andamento').textContent = andamento;
+            document.getElementById('cont-fechados').textContent = fechados;
         }
         
+        // RENDERIZAR LISTA
         function renderizar() {
             const lista = document.getElementById('lista-chamados');
-            let chamadosFiltrados = chamados;
             
+            // Filtra chamados
+            let chamadosFiltrados = chamados;
             if (filtroAtual !== 'todos') {
                 chamadosFiltrados = chamados.filter(c => c.status === filtroAtual);
             }
             
+            if (chamadosFiltrados.length === 0) {
+                lista.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-4">
+                            <div class="text-muted">
+                                <i class="bi bi-inbox fs-4 d-block mb-2"></i>
+                                Nenhum chamado encontrado
+                                ${filtroAtual !== 'todos' ? ` com status "${filtroAtual}"` : ''}
+                            </div>
+                        </td>
+                    </tr>
+                `;
+                atualizarContadores();
+                return;
+            }
+            
             lista.innerHTML = chamadosFiltrados.map(c => {
-                // Determina badge de prioridade
-                let prioridadeClass = 'bg-secondary';
-                let prioridadeIcon = '';
-                if (c.prioridade === 'Alta') {
-                    prioridadeClass = 'bg-danger';
-                    prioridadeIcon = '<i class="bi bi-exclamation-triangle-fill me-1"></i>';
-                } else if (c.prioridade === 'Média') {
-                    prioridadeClass = 'bg-warning text-dark';
-                    prioridadeIcon = '<i class="bi bi-exclamation-circle-fill me-1"></i>';
-                } else {
-                    prioridadeClass = 'bg-success';
-                    prioridadeIcon = '<i class="bi bi-info-circle-fill me-1"></i>';
+                // Classes de badge
+                let prioridadeClass = '';
+                switch(c.prioridade) {
+                    case 'Baixa': prioridadeClass = 'bg-success'; break;
+                    case 'Média': prioridadeClass = 'bg-warning text-dark'; break;
+                    case 'Alta': prioridadeClass = 'bg-danger'; break;
+                    case 'Crítica': prioridadeClass = 'bg-dark'; break;
                 }
                 
-                // Determina badge de status
-                let statusClass = 'bg-secondary';
-                let statusText = c.status;
-                
-                if (c.status === 'Aberto') {
-                    statusClass = 'status-aberto';
-                } else if (c.status === 'Registrado') {
-                    statusClass = 'status-registrado';
-                } else if (c.status === 'Em Andamento') {
-                    statusClass = 'status-andamento';
-                } else if (c.status === 'Fechado') {
-                    statusClass = 'status-fechado';
+                let statusClass = '';
+                let statusText = '';
+                switch(c.status) {
+                    case 'Aberto':
+                        statusClass = 'bg-primary';
+                        statusText = 'Aberto';
+                        break;
+                    case 'Registrado':
+                        statusClass = 'bg-warning text-dark';
+                        statusText = 'Registrado';
+                        break;
+                    case 'Em Andamento':
+                        statusClass = 'bg-info';
+                        statusText = 'Atendendo';
+                        break;
+                    case 'Fechado':
+                        statusClass = 'bg-success';
+                        statusText = 'Fechado';
+                        break;
                 }
                 
-                // Botões baseados no status - AGORA FUNCIONAIS
+                // Botões de ação
                 let botoesAcao = '';
                 if (c.status === 'Aberto') {
                     botoesAcao = `
@@ -721,18 +699,18 @@
                     `;
                 }
                 
-                // Descrição truncada
+                // Truncar textos
                 const descricaoCurta = c.descricao.length > 35 ? 
                     c.descricao.substring(0, 35) + '...' : c.descricao;
                 
-                // Título truncado
                 const tituloCurto = c.titulo.length > 20 ? 
                     c.titulo.substring(0, 20) + '...' : c.titulo;
                 
-                // Mostra nome do técnico com ID (conforme imagem)
+                // Técnico
                 let tecnicoDisplay = '---';
                 if (c.tecnico) {
-                    const tecnicoObj = tecnicos.find(t => t.id === c.tecnicoId) || { nome: c.tecnico, id: c.tecnicoId };
+                    const tecnicoObj = tecnicos.find(t => t.id === c.tecnicoId) || 
+                                      { nome: c.tecnico, id: c.tecnicoId || 0 };
                     tecnicoDisplay = `
                         <span class="badge-tecnico" title="${tecnicoObj.nome} (ID: ${tecnicoObj.id})">
                             ${tecnicoObj.nome.split(' ')[0]}
@@ -776,21 +754,6 @@
             }).join('');
             
             atualizarContadores();
-            
-            // Adiciona mensagem se não houver chamados
-            if (chamadosFiltrados.length === 0) {
-                lista.innerHTML = `
-                    <tr>
-                        <td colspan="6" class="text-center py-4">
-                            <div class="text-muted">
-                                <i class="bi bi-inbox fs-4 d-block mb-2"></i>
-                                Nenhum chamado encontrado
-                                ${filtroAtual !== 'todos' ? ` com status "${filtroAtual}"` : ''}
-                            </div>
-                        </td>
-                    </tr>
-                `;
-            }
         }
         
         // ADICIONAR CHAMADO
@@ -805,10 +768,8 @@
                 return;
             }
             
-            // Pega próximo técnico no rodízio com ID
             const tecnico = getProximoTecnico();
             
-            // Adiciona novo chamado com ID do técnico
             const novoChamado = {
                 id: ++contadorId,
                 titulo,
@@ -816,7 +777,7 @@
                 prioridade,
                 status: 'Aberto',
                 tecnico: tecnico.nome,
-                tecnicoId: tecnico.id, // ID do técnico armazenado
+                tecnicoId: tecnico.id,
                 dataCriacao: new Date().toLocaleString('pt-BR')
             };
             
@@ -842,9 +803,7 @@
             }, 1500);
         });
         
-        // FUNÇÕES DE AÇÃO - AGORA FUNCIONAIS
-        
-        // 1. Registrar Chamado (Botão Amarelo)
+        // FUNÇÕES DE AÇÃO
         function registrarChamado(id) {
             const idx = chamados.findIndex(c => c.id === id);
             if (idx > -1) {
@@ -858,13 +817,11 @@
                 salvarChamados();
                 renderizar();
                 
-                // Mostra notificação
                 const tecnico = chamados[idx].tecnico;
                 alert(`✅ Chamado registrado!\n\nTécnico: ${tecnico}\nStatus: Registrado\n\nAgora o técnico pode iniciar o atendimento.`);
             }
         }
         
-        // 2. Iniciar Atendimento (Botão Laranja)
         function iniciarAtendimento(id) {
             const idx = chamados.findIndex(c => c.id === id);
             if (idx > -1) {
@@ -882,9 +839,51 @@
             }
         }
         
-        // 3. Finalizar Chamado (Botão Verde)
         function finalizarChamado(id) {
             const idx = chamados.findIndex(c => c.id === id);
             if (idx > -1) {
                 if (chamados[idx].status !== 'Em Andamento') {
-                    alert('Este chamado precisa estar')
+                    alert('Este chamado precisa estar em atendimento para ser finalizado!');
+                    return;
+                }
+                
+                chamados[idx].status = 'Fechado';
+                chamados[idx].dataFechamento = new Date().toLocaleString('pt-BR');
+                salvarChamados();
+                renderizar();
+                
+                alert('✅ Chamado finalizado com sucesso!\n\nO problema foi resolvido.');
+            }
+        }
+        
+        function deletarChamado(id) {
+            if (confirm('Tem certeza que deseja excluir este chamado?')) {
+                const idx = chamados.findIndex(c => c.id === id);
+                if (idx > -1) {
+                    chamados.splice(idx, 1);
+                    salvarChamados();
+                    renderizar();
+                    alert('🗑️ Chamado excluído com sucesso!');
+                }
+            }
+        }
+        
+        function mostrarDescricaoCompleta(id) {
+            const chamado = chamados.find(c => c.id === id);
+            if (chamado) {
+                alert(`📋 CHAMADO #${chamado.id}\n\n` +
+                      `Título: ${chamado.titulo}\n\n` +
+                      `Descrição:\n${chamado.descricao}\n\n` +
+                      `Prioridade: ${chamado.prioridade}\n` +
+                      `Status: ${chamado.status}\n` +
+                      `Técnico: ${chamado.tecnico}\n` +
+                      `Criado em: ${chamado.dataCriacao}`);
+            }
+        }
+        
+        // INICIALIZAÇÃO
+        carregarChamados();
+        renderizar();
+    </script>
+</body>
+</html>
